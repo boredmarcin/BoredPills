@@ -36,7 +36,13 @@ BoredPills is a tiny menu bar app that keeps it away.
 
 ## Install
 
-There is no prebuilt download yet, so you build it yourself - one command, about ten seconds:
+**Download:** grab `BoredPills-x.y.z.zip` from the [latest release](https://github.com/boredmarcin/BoredPills/releases/latest),
+unzip it and move `BoredPills.app` to `/Applications`.
+
+The app is not notarized by Apple, so the first launch is blocked. Open it once, then go to
+System Settings -> Privacy & Security, scroll down and click **Open Anyway**.
+
+**Or build it yourself** - one command, about ten seconds:
 
 ```sh
 git clone https://github.com/boredmarcin/BoredPills.git
