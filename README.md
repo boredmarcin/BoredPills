@@ -39,8 +39,7 @@ BoredPills is a tiny menu bar app that keeps it away.
 **Download:** grab `BoredPills-x.y.z.zip` from the [latest release](https://github.com/boredmarcin/BoredPills/releases/latest),
 unzip it and move `BoredPills.app` to `/Applications`.
 
-The app is not notarized by Apple, so the first launch is blocked. Open it once, then go to
-System Settings -> Privacy & Security, scroll down and click **Open Anyway**.
+The release build is signed with a Developer ID and notarized by Apple.
 
 **Or build it yourself** - one command, about ten seconds:
 
@@ -102,6 +101,9 @@ defaults delete com.apple.universalaccess APIUsageLiveActivityHiddenClients
 (the terminal needs Full Disk Access for that command).
 
 ## Build notes
+
+`project.yml` is only for release builds (XcodeGen + Xcode archive, Developer ID, notarization); day-to-day
+building does not need Xcode.
 
 `./build.sh` produces `build/BoredPills.app`. It signs with your first "Apple Development" identity when you have
 one, so the Full Disk Access grant survives rebuilds; otherwise it signs ad-hoc and you grant access again after

@@ -1,0 +1,21 @@
+# Release builds only (Developer ID + notarization through Xcode). Everyday builds: ./build.sh
+name: BoredPills
+options:
+  deploymentTarget:
+    macOS: "26.0"
+targets:
+  BoredPills:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/BoredPills
+      - path: Resources
+        excludes: [Info.plist, AppIcon.png]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.boredmarcin.BoredPills
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "6.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: "-"
