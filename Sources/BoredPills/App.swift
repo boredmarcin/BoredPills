@@ -47,6 +47,10 @@ struct PanelView: View {
             card {
                 toggleRow("Protection Override", subtitle: "Swaps the “System & App Protection Override” pill for a small icon",
                           symbol: "hand.raised.slash", isOn: $hider.hideBypass)
+                Divider()
+                toggleRow("Remove the icon too", subtitle: IconRemover.available ? "Uses a part of macOS 27 that is not public. Apps outside the Applications folder lose their menu bar icons while this is on." : "Needs macOS 27 and BoredPills in the Applications folder.",
+                          symbol: "eye.slash", isOn: $hider.removeIcon)
+                    .disabled(!hider.hideBypass || !IconRemover.available)
             }
 
             card {

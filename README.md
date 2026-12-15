@@ -10,9 +10,8 @@ tools, display utilities...). Its "Hide Live Activity" item is greyed out and th
 
 BoredPills is a tiny menu bar app that keeps it away.
 
-> **What you get:** the big override pill is replaced by one small, ordinary menu bar icon. macOS does not let
-> that icon be removed, but it is quiet, it still lists the apps when you click it, and any menu bar manager can
-> tuck it away.
+> **What you get:** the big override pill is replaced by one small, ordinary menu bar icon that still lists the
+> apps when you click it. On macOS 27 a second switch, **Remove the icon too**, takes that icon away as well.
 
 | Before | After |
 | --- | --- |
@@ -24,6 +23,7 @@ BoredPills is a tiny menu bar app that keeps it away.
 
 - Swaps the **System & App Protection Override** pill for a small plain icon - and keeps it that way when a new
   app starts using an event tap
+- **Remove the icon too** (macOS 27, off by default): takes the leftover icon out of the menu bar
 - Launch at login
 - Can hide its own menu bar icon and run fully in the background
 - English and Polish
@@ -69,8 +69,12 @@ The pill is drawn by `AXVisualSupportAgent`. The agent reads an undocumented lis
 2. adds their bundle identifiers to the hidden list,
 3. posts the Darwin notification `com.apple.accessibility.api-usage.live-activity-hidden-clients.changed`.
 
-When every active app is on the list, the agent replaces the pill with a plain menu bar icon. That icon behaves
-like any other one, so a menu bar manager (Ice, Bartender, JustHide...) can tuck it away.
+When every active app is on the list, the agent replaces the pill with a plain menu bar icon. macOS keeps that
+icon in the bar wherever it is dragged, so menu bar managers that move icons out of sight leave it alone.
+
+**Remove the icon too** uses the menu bar's assessment mode from the private `MenuBarClientCore` framework: while
+BoredPills holds an assertion, the bar shows only the system items and the apps on a list. BoredPills lists every
+running app except `AXVisualSupportAgent`, so only that icon goes. macOS drops the assertion when BoredPills quits.
 
 **What about the Now Playing pill?** Not supported. Its Live Activity belongs to `mediaremoteagent`; killing the
 helper that draws it only leaves an empty pill behind, and no usable switch has turned up yet. Ideas welcome.
@@ -80,8 +84,9 @@ helper that draws it only leaves an empty pill behind, and no usable switch has 
 - **This hides a security indicator.** The override pill exists to tell you that an app can watch your keyboard and
   mouse. With BoredPills on, a new app that starts doing so is hidden automatically and you will not be told. Use
   it if you know what runs on your Mac.
-- **A small icon stays.** The agent insists on showing its plain menu bar icon and ignores the usual ways of
-  hiding one. Leave it, or collapse it with Ice, Bartender, JustHide or a similar tool.
+- **A small icon stays** unless you turn on **Remove the icon too**. That switch needs macOS 27 and BoredPills in
+  the Applications folder. While it is on, macOS shows menu bar icons only for apps that run from the Applications
+  folder - an app started from anywhere else loses its icon until you turn the switch off.
 - It relies on undocumented behaviour of macOS 27. A system update can break it at any time.
 - Apps without a bundle identifier (for example command line tools) are not covered - the pill stays while one of
   them is active.

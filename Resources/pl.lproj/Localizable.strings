@@ -10,3 +10,6 @@
 "Keeps running in the background. Open BoredPills again to bring the icon back." = "Działa dalej w tle. Otwórz BoredPills ponownie, żeby przywrócić ikonę.";
 "Language" = "Język";
 "System" = "Systemowy";
+"Remove the icon too" = "Usuń też ikonę";
+"Uses a part of macOS 27 that is not public. Apps outside the Applications folder lose their menu bar icons while this is on." = "Korzysta z niepublicznej części macOS 27. Aplikacje spoza folderu Aplikacje tracą przy tym ikony w pasku menu.";
+"Needs macOS 27 and BoredPills in the Applications folder." = "Wymaga macOS 27 i BoredPills w folderze Aplikacje.";

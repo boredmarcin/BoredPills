@@ -12,7 +12,15 @@ final class Hider: ObservableObject {
     private static let reloadNote = "com.apple.accessibility.api-usage.live-activity-hidden-clients.changed"
 
     @Published var hideBypass: Bool {
-        didSet { UserDefaults.standard.set(hideBypass, forKey: "hideBypass"); hideBypass ? syncBypass() : restoreBypass() }
+        didSet {
+            UserDefaults.standard.set(hideBypass, forKey: "hideBypass")
+            hideBypass ? syncBypass() : restoreBypass()
+            iconRemover.set(on: hideBypass && removeIcon)
+        }
+    }
+    /// Also takes away the plain icon the pill turns into.
+    @Published var removeIcon: Bool {
+        didSet { UserDefaults.standard.set(removeIcon, forKey: "removeIcon"); iconRemover.set(on: hideBypass && removeIcon) }
     }
     @Published var launchAtLogin = SMAppService.mainApp.status == .enabled {
         didSet { setLaunchAtLogin() }
@@ -20,10 +28,13 @@ final class Hider: ObservableObject {
     @Published private(set) var hasFullDiskAccess = false
 
     private var timer: Timer?
+    private let iconRemover = IconRemover()
 
     init() {
         UserDefaults.standard.register(defaults: ["hideBypass": true])
         hideBypass = UserDefaults.standard.bool(forKey: "hideBypass")
+        removeIcon = UserDefaults.standard.bool(forKey: "removeIcon")
+        iconRemover.set(on: hideBypass && removeIcon)   // property observers do not run inside init
         refresh()
         // shortcut: polling every 3 s instead of watching the prefs file (cfprefsd replaces it atomically), fine for one tiny read.
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
