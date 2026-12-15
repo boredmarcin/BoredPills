@@ -1,10 +1,8 @@
 "Protection Override" = "Wskaźnik obejścia";
 "Swaps the “System & App Protection Override” pill for a small icon" = "Zamienia pigułkę „Obejście ochrony systemowej i aplikacji” na małą ikonę";
-"Now Playing" = "Teraz odtwarzane";
-"Hides the music player pill (experimental)" = "Ukrywa pigułkę odtwarzacza muzyki (eksperymentalne)";
 "Launch at login" = "Uruchamiaj przy logowaniu";
 "Quit" = "Zakończ";
-"Keeps system pills out of your menu bar" = "Trzyma systemowe pigułki z dala od paska menu";
+"Keeps the system pill out of your menu bar" = "Trzyma systemową pigułkę z dala od paska menu";
 "Full Disk Access needed" = "Potrzebny Pełny dostęp do dysku";
 "macOS protects the accessibility settings. Add BoredPills in Privacy & Security, then reopen the app." = "macOS chroni ustawienia dostępności. Dodaj BoredPills w Prywatność i ochrona, a potem uruchom aplikację ponownie.";
 "Open Settings" = "Otwórz Ustawienia";

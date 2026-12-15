@@ -1,23 +1,18 @@
 import AppKit
 import ServiceManagement
 
-/// Hides two macOS 27 menu bar pills:
-/// - "System & App Protection Override" (AXVisualSupportAgent): every app the indicator has seen is added to
-///   `APIUsageLiveActivityHiddenClients`; with all active sources hidden the agent shows a plain menu extra instead.
-/// - Now Playing (MediaRemoteUIService): the process that draws the pill is terminated whenever it starts.
+/// Hides the macOS 27 "System & App Protection Override" menu bar pill (AXVisualSupportAgent): every app the
+/// indicator has seen is added to `APIUsageLiveActivityHiddenClients`; with all active sources hidden the agent
+/// shows a plain menu extra instead.
 @MainActor
 final class Hider: ObservableObject {
     private static let domain = "com.apple.universalaccess" as CFString
     private static let hiddenKey = "APIUsageLiveActivityHiddenClients" as CFString
     private static let stateKey = "DisplayInUseState" as CFString
     private static let reloadNote = "com.apple.accessibility.api-usage.live-activity-hidden-clients.changed"
-    private static let playerBundleID = "com.apple.MediaRemoteUIService"
 
     @Published var hideBypass: Bool {
         didSet { UserDefaults.standard.set(hideBypass, forKey: "hideBypass"); hideBypass ? syncBypass() : restoreBypass() }
-    }
-    @Published var hidePlayer: Bool {
-        didSet { UserDefaults.standard.set(hidePlayer, forKey: "hidePlayer"); applyPlayer() }
     }
     @Published var launchAtLogin = SMAppService.mainApp.status == .enabled {
         didSet { setLaunchAtLogin() }
@@ -25,14 +20,11 @@ final class Hider: ObservableObject {
     @Published private(set) var hasFullDiskAccess = false
 
     private var timer: Timer?
-    private var playerObservation: NSKeyValueObservation?
 
     init() {
-        UserDefaults.standard.register(defaults: ["hideBypass": true, "hidePlayer": false])
+        UserDefaults.standard.register(defaults: ["hideBypass": true])
         hideBypass = UserDefaults.standard.bool(forKey: "hideBypass")
-        hidePlayer = UserDefaults.standard.bool(forKey: "hidePlayer")
         refresh()
-        applyPlayer()
         // shortcut: polling every 3 s instead of watching the prefs file (cfprefsd replaces it atomically), fine for one tiny read.
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refresh() }
@@ -81,19 +73,6 @@ final class Hider: ObservableObject {
         guard CFPreferencesAppSynchronize(Self.domain) else { return }
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
                                              CFNotificationName(Self.reloadNote as CFString), nil, nil, true)
-    }
-
-    // MARK: Now Playing pill
-
-    private func applyPlayer() {
-        playerObservation = hidePlayer
-            ? NSWorkspace.shared.observe(\.runningApplications, options: [.initial]) { _, _ in
-                Task { @MainActor in
-                    NSRunningApplication.runningApplications(withBundleIdentifier: Hider.playerBundleID)
-                        .forEach { $0.forceTerminate() }
-                }
-            }
-            : nil
     }
 
     // MARK: login item

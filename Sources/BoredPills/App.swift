@@ -50,11 +50,6 @@ struct PanelView: View {
             }
 
             card {
-                toggleRow("Now Playing", subtitle: "Hides the music player pill (experimental)",
-                          symbol: "play.circle", isOn: $hider.hidePlayer)
-            }
-
-            card {
                 toggleRow("Launch at login", subtitle: nil, symbol: "power", isOn: $hider.launchAtLogin)
                 Divider()
                 toggleRow("Hide menu bar icon", subtitle: "Keeps running in the background. Open BoredPills again to bring the icon back.",
@@ -108,7 +103,7 @@ struct PanelView: View {
                 .foregroundStyle(.tint)
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: "BoredPills").font(.headline)
-                Text("Keeps system pills out of your menu bar").font(.caption).foregroundStyle(.secondary)
+                Text("Keeps the system pill out of your menu bar").font(.caption).foregroundStyle(.secondary)
             }
         }
     }

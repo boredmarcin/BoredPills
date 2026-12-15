@@ -2,16 +2,13 @@
 
 <h1 align="center">BoredPills</h1>
 
-<p align="center"><b>Get the system pills out of your macOS menu bar.</b></p>
+<p align="center"><b>Get the Protection Override pill out of your macOS menu bar.</b></p>
 
-macOS 27 puts two "pills" in the menu bar that you cannot turn off:
+macOS 27 puts a "pill" in the menu bar that you cannot turn off: **System & App Protection Override**, the dark
+pill with a number. It appears whenever an app listens to your keyboard and mouse (window managers, dictation
+tools, display utilities...). Its "Hide Live Activity" item is greyed out and there is no switch in System Settings.
 
-- **System & App Protection Override** - the dark pill with a number. It appears whenever an app listens to your
-  keyboard and mouse (window managers, dictation tools, display utilities...). Its "Hide Live Activity" item is
-  greyed out and there is no switch in System Settings.
-- **Now Playing** - the music player pill. You can hide it, but it is back with the next track.
-
-BoredPills is a tiny menu bar app that keeps both of them away.
+BoredPills is a tiny menu bar app that keeps it away.
 
 > **What you get:** the big override pill is replaced by one small, ordinary menu bar icon. macOS does not let
 > that icon be removed, but it is quiet, it still lists the apps when you click it, and any menu bar manager can
@@ -27,7 +24,6 @@ BoredPills is a tiny menu bar app that keeps both of them away.
 
 - Swaps the **System & App Protection Override** pill for a small plain icon - and keeps it that way when a new
   app starts using an event tap
-- Hides the **Now Playing** pill (optional, experimental)
 - Launch at login
 - Can hide its own menu bar icon and run fully in the background
 - English and Polish
@@ -61,7 +57,7 @@ The warning triangle in the menu bar turns into an eye icon once access works.
 
 ## How it works
 
-**Protection Override pill.** The pill is drawn by `AXVisualSupportAgent`. The agent reads an undocumented list,
+The pill is drawn by `AXVisualSupportAgent`. The agent reads an undocumented list,
 `APIUsageLiveActivityHiddenClients`, from the `com.apple.universalaccess` preferences domain. BoredPills:
 
 1. reads which apps the agent has recorded (`DisplayInUseState` in the same domain),
@@ -71,9 +67,8 @@ The warning triangle in the menu bar turns into an eye icon once access works.
 When every active app is on the list, the agent replaces the pill with a plain menu bar icon. That icon behaves
 like any other one, so a menu bar manager (Ice, Bartender, JustHide...) can tuck it away.
 
-**Now Playing pill (experimental).** It is drawn by a helper process, `MediaRemoteUIService`. BoredPills
-terminates the helper whenever it starts. This one has had little testing - please open an issue if the pill
-comes back or something else misbehaves.
+**What about the Now Playing pill?** Not supported. Its Live Activity belongs to `mediaremoteagent`; killing the
+helper that draws it only leaves an empty pill behind, and no usable switch has turned up yet. Ideas welcome.
 
 ## Good to know
 
